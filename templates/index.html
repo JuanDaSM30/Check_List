@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tareas con Flask</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f4f4f4;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        form {
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            width: 300px;
+        }
+
+        button {
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: white;
+            margin-bottom: 10px;
+            padding: 12px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .completada {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        .acciones a {
+            margin-left: 10px;
+            text-decoration: none;
+            color: blue;
+        }
+
+        .acciones a.eliminar {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>Lista de Tareas</h1>
+
+    <form action="/agregar" method="POST">
+        <input type="text" name="titulo" placeholder="Escribe una tarea" required>
+        <button type="submit">Agregar</button>
+    </form>
+
+    {% if tareas %}
+        <ul>
+            {% for tarea in tareas %}
+                <li>
+                    <span class="{% if tarea.completada %}completada{% endif %}">
+                        {{ tarea.titulo }}
+                    </span>
+                    <div class="acciones">
+                        <a href="/completar/{{ tarea.id }}">Completar</a>
+                        <a href="/eliminar/{{ tarea.id }}" class="eliminar">Eliminar</a>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No hay tareas todavía.</p>
+    {% endif %}
+</body>
+</html>
